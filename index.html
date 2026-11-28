@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Ihsan Mahendra · Game Designer</title>
+<meta name="description" content="Game design portfolio of Muhammad Ihsan Mahendra: MAGICION, Donut Town, gamification training games and student projects.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muhammad Ihsan Mahendra · Game Designer">
+<meta property="og:description" content="MAGICION, Donut Town, five training games and earlier student work. Most of it plays in the browser.">
+<meta property="og:image" content="https://ihsanmahendra.github.io/Portofolio/assets/img/magicion/key-art.webp">
+<meta name="theme-color" content="#1a1838">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a1838'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23e0457b'%3E%E2%99%A0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: dark navy bands open and close the page (the MAGICION night sky), light sheets carry the projects.
+   One reading column, each project a section with its own image grid. */
+:root {
+  --night: #1a1838;
+  --night-2: #2e2a5c;
+  --paper: #ffffff;
+  --sheet: #f1f0f8;
+  --ink: #1a1838;
+  --ink-2: #4b4870;
+  --muted: #77749a;
+  --line: #dddbea;
+  --pink: #e0457b;
+  --pink-dark: #c2305f;
+  --gold: #f4b942;
+  --on-night: #ffffff;
+  --on-night-2: #c7c5db;
+  --display: "Young Serif", "Bookman Old Style", Georgia, serif;
+  --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --wrap: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--pink-dark); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 20; background: var(--night); border-bottom: 1px solid var(--night-2); }
+.nav .wrap { display: flex; align-items: center; gap: 24px; min-height: 60px; }
+.nav .me { color: var(--on-night); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.nav ul { list-style: none; display: flex; gap: 20px; margin: 0 0 0 auto; padding: 0; overflow-x: auto; scrollbar-width: none; }
+.nav ul::-webkit-scrollbar { display: none; }
+.nav ul a { color: var(--on-night-2); text-decoration: none; font-size: 15px; white-space: nowrap; }
+.nav ul a:hover { color: var(--on-night); }
+@media (max-width: 640px) { .nav .me { display: none; } .nav ul { margin-left: 0; } }
+
+/* Hero */
+.hero { background: var(--night); color: var(--on-night); padding-block: 72px 80px; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+.hero .kicker { color: var(--pink); font-weight: 600; font-size: 15px; }
+.hero h1 { font-size: clamp(40px, 6vw, 64px); margin-top: 10px; }
+.hero .role { color: var(--on-night-2); font-size: 19px; margin-top: 14px; }
+.hero .intro { color: var(--on-night-2); margin-top: 22px; max-width: 46ch; }
+.hero .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.hero figure { margin: 0; }
+.hero figure img { border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.hero figcaption { color: var(--on-night-2); font-size: 14px; margin-top: 12px; }
+@media (max-width: 860px) { .hero { padding-block: 48px 56px; } .hero .wrap { grid-template-columns: 1fr; gap: 36px; } }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1.5px solid transparent; transition: background .15s, color .15s, border-color .15s; }
+.btn.solid { background: var(--pink); color: #fff; }
+.btn.solid:hover { background: var(--pink-dark); }
+.btn.line-dark { border-color: var(--on-night-2); color: var(--on-night); }
+.btn.line-dark:hover { border-color: var(--on-night); }
+.btn.line { border-color: var(--pink-dark); color: var(--pink-dark); }
+.btn.line:hover { background: var(--pink-dark); color: #fff; }
+
+/* Sections */
+section.project { padding-block: 88px; }
+section.project + section.project { border-top: 1px solid var(--line); }
+section.alt { background: var(--sheet); }
+.sec-head { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 28px; }
+.sec-head .suit { font-family: Arial, sans-serif; font-size: 44px; line-height: 1; color: var(--pink); margin-top: 4px; }
+.sec-head .suit.black { color: var(--ink); }
+.sec-head h2 { font-size: clamp(34px, 5vw, 48px); }
+.sec-head .meta { color: var(--muted); font-size: 15px; margin-top: 8px; }
+.lead { font-size: 20px; line-height: 1.55; max-width: 60ch; color: var(--ink-2); }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.sub { font-family: var(--display); font-size: 26px; margin-bottom: 14px; }
+.block { margin-top: 56px; }
+.caption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.shot { border-radius: 8px; cursor: zoom-in; background: var(--sheet); }
+button.shot-btn { padding: 0; border: 0; background: none; display: block; width: 100%; cursor: zoom-in; border-radius: 8px; }
+
+.split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 44px; align-items: start; }
+.split.rev { grid-template-columns: 1fr 1.3fr; }
+@media (max-width: 860px) { .split, .split.rev { grid-template-columns: 1fr; gap: 28px; } }
+.split > * { min-width: 0; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 32px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stats div { padding: 18px 4px; }
+.stats b { display: block; font-family: var(--display); font-weight: 400; font-size: 44px; line-height: 1; color: var(--pink-dark); font-variant-numeric: tabular-nums; }
+.stats span { color: var(--ink-2); font-size: 15px; }
+@media (max-width: 520px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+.rows { display: flex; flex-direction: column; gap: 22px; }
+.row { display: grid; grid-template-columns: 36px 1fr; gap: 10px; }
+.row .s { font-family: Arial, sans-serif; font-size: 26px; line-height: 1.1; color: var(--pink); }
+.row h3 { font-size: 21px; margin-bottom: 4px; }
+.row p { color: var(--ink-2); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+table { border-collapse: collapse; width: 100%; font-size: 16px; }
+@media (max-width: 520px) { table { font-size: 14.5px; } th, td { padding: 10px 10px; } }
+th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { background: var(--night); color: var(--on-night); font-weight: 600; font-size: 14px; }
+td b { font-weight: 600; }
+
+.note { background: var(--sheet); border-radius: 8px; padding: 18px 22px; color: var(--ink-2); max-width: 75ch; }
+section.alt .note { background: var(--paper); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+@media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+.grid-2 > *, .grid-3 > * { min-width: 0; }
+
+/* Roadmap */
+.roadmap { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+.roadmap::before { content: ""; position: absolute; left: 18px; right: 18px; top: 18px; height: 2px; background: var(--line); }
+.roadmap li { position: relative; padding-right: 18px; }
+.roadmap .dot { width: 38px; height: 38px; border-radius: 50%; background: var(--night); color: #fff; display: grid; place-items: center; font-weight: 700; position: relative; }
+.roadmap li:first-child .dot { background: var(--pink); }
+.roadmap .when { color: var(--muted); font-size: 14px; font-weight: 600; margin-top: 14px; }
+.roadmap li:first-child .when { color: var(--pink-dark); }
+.roadmap h3 { font-size: 19px; margin-top: 4px; }
+.roadmap p { color: var(--ink-2); font-size: 15px; margin-top: 4px; }
+@media (max-width: 760px) {
+  .roadmap { grid-template-columns: 1fr; gap: 22px; }
+  .roadmap::before { left: 18px; right: auto; top: 18px; bottom: 18px; width: 2px; height: auto; }
+  .roadmap li { display: grid; grid-template-columns: 38px 1fr; column-gap: 16px; }
+  .roadmap .dot { grid-row: span 3; }
+  .roadmap .when { margin-top: 0; }
+}
+
+/* Game cards */
+.cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+.cards .card { grid-column: span 2; }
+.cards .card:nth-child(4), .cards .card:nth-child(5) { grid-column: span 3; }
+@media (max-width: 900px) { .cards { grid-template-columns: 1fr 1fr; } .cards .card, .cards .card:nth-child(4) { grid-column: auto; } .cards .card:nth-child(5) { grid-column: span 2; } }
+@media (max-width: 560px) { .cards { grid-template-columns: 1fr; } .cards .card:nth-child(5) { grid-column: auto; } }
+.card { background: var(--paper); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; box-shadow: 0 1px 2px rgba(26,24,56,.06), 0 6px 20px rgba(26,24,56,.06); }
+.card .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card .tag { color: var(--pink-dark); font-size: 14px; font-weight: 600; }
+.card h3 { font-size: 22px; }
+.card p { color: var(--ink-2); font-size: 15.5px; }
+.card .rule { color: var(--ink); font-size: 14px; font-weight: 600; margin-top: auto; padding-top: 6px; }
+.card .play { font-weight: 600; font-size: 15px; }
+.card button.shot-btn, .card .shot { border-radius: 0; }
+
+.student { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+@media (max-width: 860px) { .student { grid-template-columns: 1fr; } }
+.student article { background: var(--sheet); border-radius: 10px; padding: 26px; min-width: 0; }
+.student article.dark { background: var(--night); color: var(--on-night); }
+.student .yr { font-family: var(--display); font-size: 52px; line-height: 1; color: var(--pink); }
+.student h3 { font-size: 24px; margin-top: 14px; }
+.student .kind { color: var(--pink-dark); font-weight: 600; font-size: 14px; margin-top: 6px; }
+.student article.dark .kind { color: var(--gold); }
+.student p { color: var(--ink-2); margin-top: 12px; }
+.student article.dark p { color: var(--on-night-2); }
+
+/* About strip */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+.about ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.about li b { display: block; font-weight: 600; }
+.about li span { color: var(--muted); font-size: 15px; }
+
+/* Footer */
+footer { background: var(--night); color: var(--on-night); padding-block: 72px 56px; }
+footer h2 { font-size: clamp(32px, 5vw, 44px); }
+footer p.lead { color: var(--on-night-2); margin-top: 14px; }
+footer dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 48px; margin: 34px 0 0; }
+footer dt { color: var(--on-night-2); font-size: 14px; }
+footer dd { margin: 0; font-size: 17px; }
+footer dd a { color: var(--on-night); }
+footer .small { color: var(--on-night-2); font-size: 14px; margin-top: 56px; }
+@media (max-width: 760px) { footer dl { grid-template-columns: 1fr; } footer dd { margin-bottom: 10px; } }
+
+/* Lightbox */
+dialog.lb { border: 0; padding: 0; background: transparent; max-width: min(1400px, 96vw); max-height: 92vh; }
+dialog.lb::backdrop { background: rgba(10, 9, 26, .88); }
+dialog.lb img { max-height: 84vh; width: auto; margin: 0 auto; border-radius: 6px; }
+dialog.lb p { color: #fff; text-align: center; margin-top: 10px; font-size: 15px; }
+dialog.lb button { position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); background: #fff; color: var(--ink); border: 0; border-radius: 8px; padding: 8px 14px; font: 600 15px var(--body); cursor: pointer; }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="me" href="#top">Ihsan Mahendra</a>
+    <ul>
+      <li><a href="#magicion">MAGICION</a></li>
+      <li><a href="#donut-town">Donut Town</a></li>
+      <li><a href="#gamification">Gamification</a></li>
+      <li><a href="#student">Student work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Game design portfolio</p>
+      <h1>Muhammad Ihsan Mahendra</h1>
+      <p class="role">Game designer and Unity developer. Founder of Holy Doughnut Studio, based in Jakarta.</p>
+      <p class="intro">I design games and build them in Unity. MAGICION, a roguelite where your spells are playing cards, is out on Google Play. Donut Town, a life sim set in an Indonesian kampung, is in development. I also make training games for audit, retail and security teams.</p>
+      <div class="links">
+        <a class="btn solid" href="assets/Portfolio_Muhammad_Ihsan_Mahendra.pdf" download>Download PDF</a>
+        <a class="btn line-dark" href="https://www.linkedin.com/in/muhammad-ihsan-mahendra-3b379617b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn line-dark" href="mailto:ihsanmahendra@gmail.com">Email</a>
+      </div>
+    </div>
+    <figure>
+      <img src="assets/img/magicion/key-art.webp" width="1920" height="1080" alt="MAGICION key art: the MAGICION logo with a top hat and playing cards, next to a blue-hatted magician on a moonlit meadow">
+      <figcaption>MAGICION key art</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+<!-- MAGICION -->
+<section class="project" id="magicion">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="suit black" aria-hidden="true">♠</span>
+      <div>
+        <h2>MAGICION</h2>
+        <p class="meta">Action roguelite · Android and web · Holy Doughnut Studio · 2023 to now</p>
+      </div>
+    </div>
+    <p class="lead">You play a magician in a top hat who fights monster hordes with a deck of playing cards. Each card is a spell. No two runs play the same, because the cards you hold and the elements you mix keep changing.</p>
+    <div class="cta">
+      <a class="btn solid" href="https://play.google.com/store/apps/details?id=com.holydoughnut.magicion" target="_blank" rel="noopener">Get it on Google Play</a>
+      <a class="btn line" href="https://hole-donuts.github.io/Official-Website/#play" target="_blank" rel="noopener">Play in the browser</a>
+    </div>
+    <div class="stats">
+      <div><b>8</b><span>Realms</span></div>
+      <div><b>40</b><span>Enemy types</span></div>
+      <div><b>8</b><span>Bosses</span></div>
+      <div><b>4</b><span>Elements</span></div>
+    </div>
+
+    <div class="block split">
+      <div>
+        <button class="shot-btn" type="button"><img class="shot" src="assets/img/magicion/gameplay.webp" width="1920" height="1080" loading="lazy" alt="MAGICION gameplay in the Cinder Forge realm: the magician surrounded by knights, magma slimes and hellhounds"></button>
+        <p class="caption">Cinder Forge, level 19. Knights, magma slimes and hellhounds closing in while the cards fire on their own.</p>
+      </div>
+      <div>
+        <h3 class="sub">How the cards work</h3>
+        <div class="rows">
+          <div class="row"><span class="s" aria-hidden="true">♠</span><div><h3>Cards</h3><p>Each spell card has a suit and a level. You hold several at once and level them up as the run goes on.</p></div></div>
+          <div class="row"><span class="s" aria-hidden="true">♥</span><div><h3>Spells</h3><p>There are four elements: Fire, Frost, Storm and Arcane. Grimoires and hats add Spell Power and cut cooldowns.</p></div></div>
+          <div class="row"><span class="s" aria-hidden="true">♦</span><div><h3>Reactions</h3><p>Hit one enemy with two elements and you get a reaction. Reactions break shields and do double damage to armored enemies.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block split rev">
+      <div>
+        <h3 class="sub">Reactions</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Combination</th><th>Reaction</th><th>Effect</th></tr></thead>
+            <tbody>
+              <tr><td>Fire + Frost</td><td><b>Shatter</b></td><td>A huge hit on one enemy, bigger if it is frozen</td></tr>
+              <tr><td>Fire + Storm</td><td><b>Overload</b></td><td>An explosion that knocks back nearby enemies</td></tr>
+              <tr><td>Frost + Storm</td><td><b>Superconduct</b></td><td>Chain lightning that stuns</td></tr>
+              <tr><td>Arcane</td><td><b>Hex</b></td><td>Hexed enemies take 50% more reaction damage</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">Enemies resist some elements and are weak to others, so a deck that works in one realm can fall apart in the next.</p>
+      </div>
+      <div>
+        <button class="shot-btn" type="button"><img class="shot" src="assets/img/magicion/elite-spoils.webp" width="1920" height="1080" loading="lazy" alt="Elite Spoils screen: three item choices shaped like playing cards"></button>
+        <h3 class="sub" style="margin-top:20px">Elite Spoils</h3>
+        <p>After you beat an elite you pick one of three items. Higher cards are rarer. Whatever you pick replaces the item already in that slot, so sometimes skipping it for 25 gold is the better call.</p>
+      </div>
+    </div>
+
+    <div class="block grid-2">
+      <div>
+        <button class="shot-btn" type="button"><img class="shot" src="assets/img/magicion/bestiary.webp" width="1920" height="1080" loading="lazy" alt="The Bestiary: all 40 MAGICION enemies"></button>
+        <p class="caption">The bestiary, from goblins up to warlocks</p>
+      </div>
+      <div>
+        <button class="shot-btn" type="button"><img class="shot" src="assets/img/magicion/bosses.webp" width="1920" height="1080" loading="lazy" alt="The Bosses: the eight MAGICION bosses and their titles"></button>
+        <p class="caption">One boss per realm, each fighting in its own way</p>
+      </div>
+    </div>
+
+    <p class="note block"><b>June 2023 version.</b> MAGICION started as a wave survival game where magic fired automatically and you upgraded a grimoire, robe, hat, glove and cape. The card deck, reactions and Elite Spoils came later. The first version is still <a href="https://holydoughnut.itch.io/12-magicion-holydoughnut" target="_blank" rel="noopener">on itch.io</a>.</p>
+  </div>
+</section>
+
+<!-- Donut Town -->
+<section class="project alt" id="donut-town">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="suit" aria-hidden="true">♥</span>
+      <div>
+        <h2>Donut Town</h2>
+        <p class="meta">Life sim · Web, Android and iOS · in development</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div>
+        <button class="shot-btn" type="button"><img class="shot" src="assets/img/donut-town/key-art.webp" width="1920" height="1080" loading="lazy" alt="Donut Town title screen: the Donut Town sign over a street of small shops"></button>
+      </div>
+      <div>
+        <p class="lead">A life sim that covers a whole life. You are born in a kampung, grow up, get a job, fall in love, buy a house and eventually pass it all on to your kid.</p>
+        <div class="rows" style="margin-top:26px">
+          <div class="row"><span class="s" aria-hidden="true">♥</span><div><h3>The clock never stops</h3><p>Neighbours have their own schedules and remember what you told them.</p></div></div>
+          <div class="row"><span class="s" aria-hidden="true">♥</span><div><h3>The phone</h3><p>Jobs, contacts, money and messages all live on a phone inside the game. Time pauses while it is open.</p></div></div>
+          <div class="row"><span class="s" aria-hidden="true">♥</span><div><h3>Family trees</h3><p>Every resident has one, including you.</p></div></div>
+        </div>
+        <div class="cta"><a class="btn solid" href="https://hole-donuts.github.io/Official-Website/#dt-play" target="_blank" rel="noopener">Play in the browser</a></div>
+      </div>
+    </div>
+
+    <div class="block grid-3">
+      <div><button class="shot-btn" type="button"><img class="shot" src="assets/img/donut-town/talk.webp" width="1920" height="1080" loading="lazy" alt="Talking to a stranger, with an impression bar and topic choices"></button><p class="caption">Talking to a stranger, with an impression bar and topic choices</p></div>
+      <div><button class="shot-btn" type="button"><img class="shot" src="assets/img/donut-town/phone.webp" width="1920" height="1080" loading="lazy" alt="The phone home screen inside the game"></button><p class="caption">The phone home screen</p></div>
+      <div><button class="shot-btn" type="button"><img class="shot" src="assets/img/donut-town/chat.webp" width="1920" height="1080" loading="lazy" alt="A message inviting the player for coffee at Kopi Senja"></button><p class="caption">A coffee invite at Kopi Senja</p></div>
+      <div><button class="shot-btn" type="button"><img class="shot" src="assets/img/donut-town/family.webp" width="1920" height="1080" loading="lazy" alt="A family tree from grandparents down to the player"></button><p class="caption">A family tree, from grandparents down to the player</p></div>
+      <div><button class="shot-btn" type="button"><img class="shot" src="assets/img/donut-town/district-gula-aren.webp" width="1920" height="1080" loading="lazy" alt="Morning in Kampung Gula Aren"></button><p class="caption">Morning in Kampung Gula Aren</p></div>
+      <div><button class="shot-btn" type="button"><img class="shot" src="assets/img/donut-town/district-kelapa.webp" width="1920" height="1080" loading="lazy" alt="Sunset at Pantai Kelapa"></button><p class="caption">Sunset at Pantai Kelapa</p></div>
+    </div>
+
+    <div class="block">
+      <h3 class="sub">Roadmap</h3>
+      <ol class="roadmap">
+        <li><span class="dot">1</span><p class="when">Next</p><h3>Make it yours</h3><p>Character and house customization</p></li>
+        <li><span class="dot">2</span><p class="when">Planned</p><h3>Property</h3><p>Rent property, real estate agency</p></li>
+        <li><span class="dot">3</span><p class="when">Planned</p><h3>Your own business</h3><p>Open a business, stock market</p></li>
+        <li><span class="dot">4</span><p class="when">Later</p><h3>Beyond the town</h3><p>Run for office, travel to another town</p></li>
+      </ol>
+      <p class="caption">The order may change after playtests.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Gamification -->
+<section class="project" id="gamification">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="suit" aria-hidden="true">♦</span>
+      <div>
+        <h2>Gamification</h2>
+        <p class="meta">Five browser training games · English and Bahasa Indonesia · 2026</p>
+      </div>
+    </div>
+    <p class="lead">First-person browser games, each built on a real SOP. The player has to apply the procedure correctly while the cases change every round.</p>
+
+    <div class="block cards">
+      <article class="card">
+        <button class="shot-btn" type="button"><img class="shot" src="assets/img/gamification/audit-lapangan.webp" width="1600" height="900" loading="lazy" alt="Field Audit Simulation screenshot"></button>
+        <div class="body"><span class="tag">Internal audit</span><h3>Field Audit Simulation</h3><p>Wear the right PPE, inspect equipment against the standard, photograph each finding and rate the area by risk.</p><span class="rule">Ends after 3 mistakes</span><a class="play" href="https://hole-donuts.github.io/Official-Website/audit-lapangan/" target="_blank" rel="noopener">Play</a></div>
+      </article>
+      <article class="card">
+        <button class="shot-btn" type="button"><img class="shot" src="assets/img/gamification/internal-audit.webp" width="1600" height="900" loading="lazy" alt="Internal Audit Simulation screenshot"></button>
+        <div class="body"><span class="tag">Internal audit</span><h3>Internal Audit Simulation</h3><p>Check documents and samples against four criteria, turn down gifts and pressure, then give your audit opinion.</p><span class="rule">Ends after 3 mistakes</span><a class="play" href="https://hole-donuts.github.io/Official-Website/internal-audit/" target="_blank" rel="noopener">Play</a></div>
+      </article>
+      <article class="card">
+        <button class="shot-btn" type="button"><img class="shot" src="assets/img/gamification/meja-kasir.webp" width="1600" height="900" loading="lazy" alt="Cashier Desk screenshot"></button>
+        <div class="body"><span class="tag">Retail SOP</span><h3>Cashier Desk</h3><p>Scan and weigh, check ID for cigarettes, and catch fake notes and fake QRIS proof.</p><span class="rule">One mistake ends the shift</span><a class="play" href="https://hole-donuts.github.io/Official-Website/meja-kasir/" target="_blank" rel="noopener">Play</a></div>
+      </article>
+      <article class="card">
+        <button class="shot-btn" type="button"><img class="shot" src="assets/img/gamification/pos-jaga-lobi.webp" width="1600" height="900" loading="lazy" alt="Lobby Guard Post screenshot"></button>
+        <div class="body"><span class="tag">ISO 27001</span><h3>Lobby Guard Post</h3><p>Check IDs and letters, decide who gets an access card, then check CCTV and patrol.</p><span class="rule">3 days, 15 visitors</span><a class="play" href="https://hole-donuts.github.io/Official-Website/pos-jaga-lobi/" target="_blank" rel="noopener">Play</a></div>
+      </article>
+      <article class="card">
+        <button class="shot-btn" type="button"><img class="shot" src="assets/img/gamification/clear-desk.webp" width="1600" height="900" loading="lazy" alt="Clear Desk 17.00 screenshot"></button>
+        <div class="body"><span class="tag">ISO 27001</span><h3>Clear Desk 17.00</h3><p>File, shred, bin or pack every item on the desk before 17.00, then pass the audit.</p><span class="rule">Timed rounds</span><a class="play" href="https://hole-donuts.github.io/Official-Website/clear-desk/" target="_blank" rel="noopener">Play</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Student work -->
+<section class="project alt" id="student">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="suit black" aria-hidden="true">♣</span>
+      <div>
+        <h2>Student projects</h2>
+        <p class="meta">Game Technology, STMM "MMTC" Yogyakarta</p>
+      </div>
+    </div>
+    <div class="student">
+      <article>
+        <p class="yr">2020</p><h3>Just 3 Days</h3><p class="kind">Tower defence</p>
+        <p>Jogja is overrun by the infected. You build and upgrade towers to keep a professor's lab safe for three days while he finishes a cure.</p>
+      </article>
+      <article class="dark">
+        <p class="yr">2021</p><h3>Click'n Wash</h3><p class="kind">Clicker, client project</p>
+        <p>A clicker about washing cars. Our team, Ice Tea Studio, made it for RWash, a local Yogyakarta business, as a promotion.</p>
+      </article>
+      <article>
+        <p class="yr">2022</p><h3>Pari Harvest</h3><p class="kind">3D VR, education</p>
+        <p>A low poly VR game about how rice is farmed, made to show what VR could do in schools. Built with Ihzam Chaidir.</p>
+      </article>
+    </div>
+
+    <div class="block about">
+      <div>
+        <h3 class="sub">Before the studio</h3>
+        <ul>
+          <li><b>Quality Assurance Tester, Gameloft</b><span>Internship · Oct 2022 to Apr 2023 · Yogyakarta</span></li>
+          <li><b>Game Tester, Educa Studio</b><span>Internship · Oct to Dec 2021 · Salatiga</span></li>
+          <li><b>Bachelor's Degree in Game Technology</b><span>STMM "MMTC" Yogyakarta · 2018 to 2022</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub">Tools and skills</h3>
+        <ul>
+          <li><b>Game design</b><span>Mechanics, game systems, design documents</span></li>
+          <li><b>Development</b><span>Unity, prototyping, browser games</span></li>
+          <li><b>Testing</b><span>Game QA and bug reporting</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="lead">I'm looking for game design work in Jakarta, especially on mobile games.</p>
+    <dl>
+      <div><dt>Email</dt><dd><a href="mailto:ihsanmahendra@gmail.com">ihsanmahendra@gmail.com</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/muhammad-ihsan-mahendra-3b379617b/" target="_blank" rel="noopener">Muhammad Ihsan Mahendra</a></dd></div>
+      <div><dt>Studio</dt><dd><a href="https://hole-donuts.github.io/Official-Website/" target="_blank" rel="noopener">Holy Doughnut Studio</a></dd></div>
+    </dl>
+    <p class="small">Game art and screenshots © Holy Doughnut Studio.</p>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Image viewer">
+  <button type="button" id="lb-close">Close</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+
+<script>
+(function () {
+  var dlg = document.getElementById('lb');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var img = document.getElementById('lb-img');
+  var cap = document.getElementById('lb-cap');
+  document.querySelectorAll('button.shot-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var src = b.querySelector('img');
+      img.src = src.currentSrc || src.src;
+      img.alt = src.alt;
+      cap.textContent = src.alt;
+      dlg.showModal();
+    });
+  });
+  document.getElementById('lb-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+</body>
+</html>
