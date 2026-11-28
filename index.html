@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Ihsan Mahendra · Game Designer</title>
-<meta name="description" content="Game design portfolio of Muhammad Ihsan Mahendra: MAGICION, Donut Town, gamification training games and student projects.">
+<meta name="description" content="Game design portfolio of Muhammad Ihsan Mahendra: MAGICION, Barrelmaw, Donut Town, gamification training games and student projects.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Muhammad Ihsan Mahendra · Game Designer">
-<meta property="og:description" content="MAGICION, Donut Town, five training games and earlier student work. Most of it plays in the browser.">
+<meta property="og:description" content="MAGICION, Barrelmaw, Donut Town, five training games and earlier student work. Most of it plays in the browser.">
 <meta property="og:image" content="https://ihsanmahendra.github.io/Portofolio/assets/img/magicion/key-art.webp">
 <meta name="theme-color" content="#1a1838">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a1838'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23e0457b'%3E%E2%99%A0%3C/text%3E%3C/svg%3E">
@@ -128,6 +128,13 @@ section.alt .note { background: var(--paper); }
 @media (max-width: 560px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 .grid-2 > *, .grid-3 > * { min-width: 0; }
 
+.phones { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.phones > * { min-width: 0; }
+.phones .shot { border-radius: 14px; }
+.notes h3 { font-size: 21px; margin-bottom: 6px; }
+.notes p { color: var(--ink-2); }
+section.alt .table-wrap { background: var(--paper); }
+
 /* Roadmap */
 .roadmap { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
 .roadmap::before { content: ""; position: absolute; left: 18px; right: 18px; top: 18px; height: 2px; background: var(--line); }
@@ -205,6 +212,7 @@ dialog.lb button { position: fixed; top: max(14px, env(safe-area-inset-top)); ri
     <a class="me" href="#top">Ihsan Mahendra</a>
     <ul>
       <li><a href="#magicion">MAGICION</a></li>
+      <li><a href="#barrelmaw">Barrelmaw</a></li>
       <li><a href="#donut-town">Donut Town</a></li>
       <li><a href="#gamification">Gamification</a></li>
       <li><a href="#student">Student work</a></li>
@@ -219,7 +227,7 @@ dialog.lb button { position: fixed; top: max(14px, env(safe-area-inset-top)); ri
       <p class="kicker">Game design portfolio</p>
       <h1>Muhammad Ihsan Mahendra</h1>
       <p class="role">Game designer and Unity developer. Founder of Holy Doughnut Studio, based in Jakarta.</p>
-      <p class="intro">I design games and build them in Unity. MAGICION, a roguelite where your spells are playing cards, is out on Google Play. Donut Town, a life sim set in an Indonesian kampung, is in development. I also make training games for audit, retail and security teams.</p>
+      <p class="intro">I design games and build them in Unity and Godot. MAGICION, a roguelite where your spells are playing cards, is out on Google Play. Barrelmaw, a pirate puzzle game with cards, plays in the browser. Donut Town, a life sim set in an Indonesian kampung, is in development.</p>
       <div class="links">
         <a class="btn solid" href="assets/Portfolio_Muhammad_Ihsan_Mahendra.pdf" download>Download PDF</a>
         <a class="btn line-dark" href="https://www.linkedin.com/in/muhammad-ihsan-mahendra-3b379617b/" target="_blank" rel="noopener">LinkedIn</a>
@@ -310,8 +318,53 @@ dialog.lb button { position: fixed; top: max(14px, env(safe-area-inset-top)); ri
   </div>
 </section>
 
+
+<!-- Barrelmaw -->
+<section class="project alt" id="barrelmaw">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="suit black" aria-hidden="true">♣</span>
+      <div>
+        <h2>Barrelmaw</h2>
+        <p class="meta">Card puzzle · Web now, Android later · Godot 4.7 · 2026</p>
+      </div>
+    </div>
+
+    <div class="split rev">
+      <div>
+        <div class="phones">
+          <div><button class="shot-btn" type="button"><img class="shot" src="assets/img/barrelmaw/menu.webp" width="540" height="960" loading="lazy" alt="Barrelmaw main menu: a pirate with a cannon on a ship deck, with the next stage and a Play button"></button><p class="caption">Main menu. Tap the pirate and he fires.</p></div>
+          <div><button class="shot-btn" type="button"><img class="shot" src="assets/img/barrelmaw/battle.webp" width="540" height="960" loading="lazy" alt="Barrelmaw stage 1: a picture made of red and blue barrels, the cannonball queue and three cards"></button><p class="caption">Stage 1. White outlines show which barrels the next shot will smash.</p></div>
+        </div>
+      </div>
+      <div>
+        <p class="lead">A pirate puzzle game. Every stage is a picture made of colored barrels, and you clear it with cannonballs. Each cannonball only smashes barrels of its own color, as many as the number on it. Before each shot you can play one of three cards to change how it fires.</p>
+        <div class="cta">
+          <a class="btn solid" href="https://ihsanmahendra.github.io/barrelmaw/" target="_blank" rel="noopener">Play in the browser</a>
+          <a class="btn line" href="https://github.com/ihsanmahendra/barrelmaw" target="_blank" rel="noopener">Design docs and code</a>
+        </div>
+        <div class="stats">
+          <div><b>100</b><span>Stages</span></div>
+          <div><b>37</b><span>Cards</span></div>
+          <div><b>4</b><span>Special barrels</span></div>
+          <div><b>200</b><span>Bot runs per balance check</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block grid-2 notes">
+      <div><h3>Day and night</h3><p>Stages 1 to 50 are the day world. Stages 51 to 100 are the night world, with their own pictures, a slower music track and more of the hard barrels. Every 5th stage is an elite and every 10th is a boss.</p></div>
+      <div><h3>Special barrels</h3><p>A bomb blows up the 3x3 area around it, a supply crate gives a free shot, an iron barrel takes two hits and a cursed skull weakens your next cannonball. They arrive one by one between stages 3 and 12, each with a short pop-up the first time it happens.</p></div>
+      <div><h3>Elite rules</h3><p>Powder Keg packs in bombs and gives fewer cannonballs. Iron Hull turns a quarter of the barrels to iron. Short Hand offers two cards a turn instead of three.</p></div>
+      <div><h3>Balance</h3><p>A bot plays 200 full runs to check each change. The cannonball count and star limits of all 100 stages come from a rebalance script, measured together with the card numbers.</p></div>
+      <div><h3>Card chests</h3><p>Chests give copies that merge a card up to level 5. Four Transcended cards only come from chests. Drop rates and pity counters were tuned with a Monte Carlo simulation.</p></div>
+      <div><h3>Art</h3><p>The pirate, barrels and beach were made with SpriteCook. Card icons, chests, the treasure map and the win scene are drawn in code.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- Donut Town -->
-<section class="project alt" id="donut-town">
+<section class="project" id="donut-town">
   <div class="wrap">
     <div class="sec-head">
       <span class="suit" aria-hidden="true">♥</span>
@@ -359,7 +412,7 @@ dialog.lb button { position: fixed; top: max(14px, env(safe-area-inset-top)); ri
 </section>
 
 <!-- Gamification -->
-<section class="project" id="gamification">
+<section class="project alt" id="gamification">
   <div class="wrap">
     <div class="sec-head">
       <span class="suit" aria-hidden="true">♦</span>
@@ -396,10 +449,9 @@ dialog.lb button { position: fixed; top: max(14px, env(safe-area-inset-top)); ri
 </section>
 
 <!-- Student work -->
-<section class="project alt" id="student">
+<section class="project" id="student">
   <div class="wrap">
     <div class="sec-head">
-      <span class="suit black" aria-hidden="true">♣</span>
       <div>
         <h2>Student projects</h2>
         <p class="meta">Game Technology, STMM "MMTC" Yogyakarta</p>
@@ -433,8 +485,8 @@ dialog.lb button { position: fixed; top: max(14px, env(safe-area-inset-top)); ri
         <h3 class="sub">Tools and skills</h3>
         <ul>
           <li><b>Game design</b><span>Mechanics, game systems, design documents</span></li>
-          <li><b>Development</b><span>Unity, prototyping, browser games</span></li>
-          <li><b>Testing</b><span>Game QA and bug reporting</span></li>
+          <li><b>Development</b><span>Unity, Godot, prototyping, browser games</span></li>
+          <li><b>Testing and balance</b><span>Game QA, bug reporting, balance bots and simulations</span></li>
         </ul>
       </div>
     </div>
@@ -446,7 +498,7 @@ dialog.lb button { position: fixed; top: max(14px, env(safe-area-inset-top)); ri
 <footer id="contact">
   <div class="wrap">
     <h2>Get in touch</h2>
-    <p class="lead">I'm looking for game design work in Jakarta, especially on mobile games.</p>
+    <p class="lead">Email is the fastest way to reach me.</p>
     <dl>
       <div><dt>Email</dt><dd><a href="mailto:ihsanmahendra@gmail.com">ihsanmahendra@gmail.com</a></dd></div>
       <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/muhammad-ihsan-mahendra-3b379617b/" target="_blank" rel="noopener">Muhammad Ihsan Mahendra</a></dd></div>
